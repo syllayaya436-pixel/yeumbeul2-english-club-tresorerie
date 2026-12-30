@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trésorerie Club d'Anglais — Yeumbeul 2 JHS</title>
+  <meta name="description" content="Gestion des cotisations du Club d'Anglais de Yeumbeul 2 Junior High School.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b2c6d;
+      --navy-dark: #07214f;
+      --navy-soft: #163a82;
+      --gold: #c48b1b;
+      --gold-light: #e6b85c;
+      --gold-pale: #fbf3e3;
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --surface-alt: #fafbfd;
+      --text: #1a2233;
+      --muted: #6b778c;
+      --border: #e3e7ef;
+      --danger: #c0392b;
+      --danger-soft: #fdecea;
+      --mercredi: #0b2c6d;
+      --samedi: #c48b1b;
+      --radius: 14px;
+      --shadow: 0 2px 8px rgba(11, 44, 109, 0.06), 0 8px 24px rgba(11, 44, 109, 0.04);
+      --shadow-lg: 0 8px 28px rgba(11, 44, 109, 0.10);
+      --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    input, select, textarea { font: inherit; color: inherit; }
+
+    /* Top bar */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-soft) 100%);
+      color: #fff;
+      padding: 28px 24px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .topbar::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 28px solid rgba(196, 139, 27, 0.12);
+      pointer-events: none;
+    }
+    .topbar::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: 10%;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 20px solid rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .emblem {
+      flex: 0 0 auto;
+      width: 84px;
+      height: 84px;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.18));
+    }
+    .brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .brand-kicker::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: #fff;
+    }
+    .brand p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: rgba(255,255,255,0.78);
+      font-weight: 400;
+    }
+    .brand p .dot {
+      color: var(--gold-light);
+      margin: 0 8px;
+    }
+    .creator-badge {
+      margin-left: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(230, 184, 92, 0.35);
+      color: #f3e3b8;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .creator-badge .creator-mark {
+      color: var(--gold-light);
+      font-size: 12px;
+      line-height: 1;
+    }
+    .creator-badge strong { color: #fff; font-weight: 700; }
+
+    /* Layout */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .main {
+      padding: 28px 0 40px;
+    }
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    .stat-card.featured {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-soft) 100%);
+      border-color: transparent;
+      color: #fff;
+    }
+    .stat-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .stat-card.featured .stat-label { color: rgba(255,255,255,0.75); }
+    .stat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--gold-pale);
+      color: var(--gold);
+    }
+    .stat-icon svg { width: 18px; height: 18px; }
+    .stat-card.featured .stat-icon {
+      background: rgba(255,255,255,0.12);
+      color: var(--gold-light);
+    }
+    .stat-icon.navy { background: #eef2f9; color: var(--navy); }
+    .stat-icon.gold { background: var(--gold-pale); color: var(--gold); }
+    .stat-value {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .stat-card.featured .stat-value { color: #fff; }
+    .stat-value .unit {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
+      letter-spacing: 0;
+    }
+    .stat-card.featured .stat-value .unit { color: rgba(255,255,255,0.7); }
+    .stat-note {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      min-height: 16px;
+    }
+    .stat-card.featured .stat-note { color: rgba(255,255,255,0.6); }
+    .stat-card.accent-mercredi { border-top: 3px solid var(--navy); }
+    .stat-card.accent-samedi { border-top: 3px solid var(--gold); }
+
+    /* Content grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .panel-header {
+      padding: 20px 22px 0;
+      margin-bottom: 18px;
+    }
+    .panel-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .panel-header h2 .h-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--gold-pale);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .panel-header h2 .h-icon svg { width: 15px; height: 15px; }
+    .panel-header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .panel-body { padding: 0 22px 22px; }
+
+    /* Form */
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .form-group label .optional {
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .input-wrap { position: relative; }
+    .input-wrap .prefix {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .input-wrap input.has-prefix { padding-left: 56px; }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      min-width: 0;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid #d5dbe6;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    input::placeholder { color: #9aa3b2; }
+    input:hover, select:hover { border-color: #9fb0cc; }
+    input:focus, select:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(11, 44, 109, 0.08);
+    }
+    input.input-error {
+      border-color: #d9534f;
+      box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.08);
+    }
+    .field-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+    .field-hint.error { color: #c0392b; }
+
+    /* Day toggle */
+    .day-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .day-option { position: relative; }
+    .day-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .day-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 10px;
+      margin: 0;
+      border: 1px solid #d5dbe6;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all var(--transition);
+      user-select: none;
+    }
+    .day-option label:hover { border-color: #9fb0cc; color: var(--text); }
+    .day-option input:focus-visible + label {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+    }
+    .day-option input:checked + label.day-mercredi {
+      background: #eef2f9;
+      border-color: var(--navy);
+      color: var(--navy);
+      box-shadow: inset 0 0 0 1px var(--navy);
+    }
+    .day-option input:checked + label.day-samedi {
+      background: #fbf5e8;
+      border-color: var(--gold);
+      color: #9a6a0e;
+      box-shadow: inset 0 0 0 1px var(--gold);
+    }
+    .day-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cfd6e2;
+      transition: background var(--transition);
+      flex-shrink: 0;
+    }
+    .day-option input:checked + label.day-mercredi .day-dot { background: var(--navy); }
+    .day-option input:checked + label.day-samedi .day-dot { background: var(--gold); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #cfa042 0%, var(--gold) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(196, 139, 27, 0.28);
+      transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+      margin-top: 6px;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(196, 139, 27, 0.32);
+    }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+    }
+    .btn-primary svg { width: 18px; height: 18px; }
+
+    .form-footnote {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #7a8599;
+      line-height: 1.6;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .form-footnote svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--muted);
+    }
+
+    /* History panel */
+    .panel-history { min-width: 0; }
+    .history-header {
+      padding: 20px 22px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .history-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .history-header h2 .h-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #eef2f9;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .history-header h2 .h-icon svg { width: 15px; height: 15px; }
+    .history-header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .history-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .filters {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: #f0f3f8;
+      border-radius: 9px;
+      border: 1px solid #e6e9f0;
+    }
+    .filter-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 6px;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .filter-btn:hover { color: var(--text); }
+    .filter-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .filter-btn:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+    .btn-ghost:hover { border-color: #c8d2e2; color: var(--navy); background: #f9fafc; }
+    .btn-ghost svg { width: 14px; height: 14px; }
+    .btn-ghost.danger:hover { border-color: #f2c9c6; color: var(--danger); background: #fff8f7; }
+    .btn-ghost.warn { color: #8a5a00; }
+    .btn-icon {
+      width: 32px; height: 32px; border: none; background: transparent; color: #9aa3b2;
+      border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .btn-icon:hover { background: #eef2f9; color: var(--navy); }
+    .btn-icon.danger:hover { background: var(--danger-soft); color: var(--danger); }
+    .btn-icon:focus-visible, .btn-ghost:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+    .btn-icon svg { width: 16px; height: 16px; }
+    .icon-btns { display: inline-flex; gap: 4px; align-items: center; justify-content: flex-end; }
+
+    /* Form actions / feedback */
+    .form-actions { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+    .form-actions .btn-primary { flex: 1; margin-top: 0; }
+    .btn-secondary {
+      height: 48px; padding: 0 16px; border: 1px solid #d5dbe6; border-radius: 10px; background: #fff;
+      color: var(--muted); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
+      transition: all var(--transition); white-space: nowrap;
+    }
+    .btn-secondary:hover { border-color: #b9c7dc; color: var(--navy); background: #f9fafc; }
+    .feedback-box {
+      margin-top: 10px; padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.55;
+      border: 1px solid transparent; display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.error { background: #fdecea; border-color: #f2cfc9; color: #a12b22; }
+    .feedback-box.warn { background: #fff8e8; border-color: #f3e3b2; color: #7a5200; }
+    .feedback-box.info { background: #eef4ff; border-color: #d5e3fb; color: #1f4b8f; }
+    .feedback-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.12);
+      background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; color: inherit;
+    }
+    .btn-sm:hover { background: rgba(255,255,255,0.7); }
+    .btn-sm.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-sm.primary:hover { filter: brightness(1.08); }
+
+    /* Settings/lock panel */
+    .panel-settings { margin-top: 24px; }
+    .settings-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+    .settings-block { padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: #fbfcfe; }
+    .settings-block h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--navy); display:flex; align-items:center; gap:8px; }
+    .settings-block p { margin: 0 0 14px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .inline-form { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .inline-form .form-group { margin: 0; flex: 1 1 140px; }
+    .inline-form .btn-ghost { height: 46px; white-space: nowrap; }
+    .lock-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .lock-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; background: #fff; border: 1px solid #e6e9f0; border-radius: 10px; font-size: 13px;
+    }
+    .lock-item .lock-meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .lock-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #fff3e0; color: #8a5a00; font-size: 11px; font-weight: 700; }
+    .lock-badge svg { width: 12px; height: 12px; }
+    .lock-empty { font-size: 12px; color: var(--muted); padding: 10px 0 2px; }
+
+    /* Edit banner */
+    .edit-banner {
+      display: none; margin: -4px 0 16px; padding: 10px 12px; border-radius: 10px;
+      background: #eef4ff; border: 1px solid #d5e3fb; color: #1f4b8f; font-size: 12px; line-height: 1.5;
+      align-items: flex-start; justify-content: space-between; gap: 10px;
+    }
+    .edit-banner.show { display: flex; }
+    .edit-banner strong { display: block; font-size: 13px; margin-bottom: 2px; }
+    .edit-banner .btn-sm { flex-shrink: 0; }
+
+    /* History meta under note */
+    .meta-line { display: block; margin-top: 4px; font-size: 10px; color: #8a94a5; line-height: 1.4; white-space: normal; }
+    .row-locked .date-main::after { content: ' 🔒'; font-size: 11px; }
+
+    @media (max-width: 900px) { .settings-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .inline-form { flex-direction: column; align-items: stretch; } .inline-form .btn-ghost { width: 100%; } .form-actions { flex-direction: column; } .btn-secondary { width: 100%; justify-content: center; } }
+
+
+    .history-meta {
+      padding: 10px 22px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #fbfcfe;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .history-meta strong { color: var(--text); font-weight: 600; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #f7f8fb;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      font-size: 14px;
+      border-bottom: 1px solid #edf0f4;
+      color: var(--text);
+    }
+    tbody tr:hover { background: #fafbfd; }
+    tbody tr:last-child td { border-bottom: none; }
+    .col-date { white-space: nowrap; }
+    .date-main { font-weight: 500; color: var(--text); }
+    .date-sub { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .col-amount {
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .col-note {
+      color: #4f596a;
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .col-note.empty { color: #a0a8b6; }
+    .col-actions { width: 56px; text-align: right; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .badge-mercredi {
+      background: #eef2f9;
+      color: var(--navy);
+    }
+    .badge-mercredi .badge-dot { background: var(--navy); }
+    .badge-samedi {
+      background: #fbf5e8;
+      color: #9a6a0e;
+    }
+    .badge-samedi .badge-dot { background: var(--gold); }
+
+    .btn-delete {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: #9aa3b2;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+    .btn-delete:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .btn-delete:focus-visible {
+      outline: 2px solid var(--danger);
+      outline-offset: 1px;
+    }
+    .btn-delete svg { width: 16px; height: 16px; }
+
+    /* Empty state */
+    .empty-state {
+      padding: 44px 24px 48px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty-state .empty-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: #f0f3f8;
+      color: #8a96aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .empty-state .empty-icon svg { width: 26px; height: 26px; }
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .empty-state p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 10px 24px 30px;
+      text-align: center;
+      font-size: 12px;
+      color: #7a8599;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-mark {
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .footer-sep { color: #b8c2d2; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1f2d3d;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 220ms ease;
+      z-index: 200;
+      max-width: min(560px, calc(100vw - 48px));
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast.error { background: #c0392b; }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 980px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .panel-form { max-width: 100%; }
+    }
+    @media (max-width: 700px) {
+      .topbar { padding: 22px 18px 26px; }
+      .topbar-inner { gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+      .emblem { width: 68px; height: 68px; }
+      .brand { flex: 1 1 220px; }
+      .creator-badge { margin-left: 0; order: 3; }
+      .brand h1 { font-size: 24px; }
+      .brand p { font-size: 13px; }
+      .container { padding: 0 16px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .stat-card { padding: 16px 14px; }
+      .stat-value { font-size: 22px; }
+      .history-header { padding: 18px 16px 14px; }
+      .panel-header { padding: 18px 16px 0; }
+      .panel-body { padding: 0 16px 18px; }
+      .history-meta { padding: 10px 16px; }
+      th, td { padding: 12px 14px; }
+      .footer { padding: 10px 16px 26px; }
+    }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat-card.featured { grid-column: span 2; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .brand p .dot { display: none; }
+      .brand p .school-line { display: block; margin-top: 2px; }
+      .history-tools { width: 100%; justify-content: space-between; }
+      .filters { flex: 1; }
+      .filter-btn { flex: 1; padding: 7px 8px; }
+    }
+    @media (max-width: 400px) {
+      .topbar-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .emblem { width: 62px; height: 62px; }
+      .stats { grid-template-columns: 1fr; }
+      .stat-card.featured { grid-column: span 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="84" height="84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblème Yeumbeul 2 Junior High School">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#e8c86a"/>
+              <stop offset="50%" style="stop-color:#c48b1b"/>
+              <stop offset="100%" style="stop-color:#a86f0f"/>
+            </linearGradient>
+            <linearGradient id="navyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#1a4594"/>
+              <stop offset="100%" style="stop-color:#07214f"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer gold ring -->
+          <circle cx="60" cy="60" r="56" fill="url(#goldGrad)"/>
+          <circle cx="60" cy="60" r="51" fill="none" stroke="#f2dea8" stroke-width="1" opacity="0.7"/>
+          <!-- Navy field -->
+          <circle cx="60" cy="60" r="47" fill="url(#navyGrad)"/>
+          <circle cx="60" cy="60" r="43" fill="none" stroke="#c48b1b" stroke-width="1.2" opacity="0.7"/>
+          <!-- Inner decorative ring -->
+          <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(230,184,92,0.35)" stroke-width="0.8"/>
+
+          <!-- Laurel left -->
+          <g fill="none" stroke="#d9b45a" stroke-width="1.1" stroke-linecap="round">
+            <path d="M32 74 C30 68 29 62 30 56 C31 50 34 45 38 41"/>
+            <path d="M35 72 C32 68 31 63 32 58 C33 54 35 50 38 47" />
+            <path d="M29 65 C27 62 27 58 28 55" />
+            <path d="M28 58 C30 56 33 56 35 58" />
+            <path d="M30 52 C32 50 35 50 37 52" />
+            <path d="M34 46 C36 44 39 44 41 46" />
+          </g>
+          <!-- Laurel right -->
+          <g fill="none" stroke="#d9b45a" stroke-width="1.1" stroke-linecap="round" transform="translate(120,0) scale(-1,1)">
+            <path d="M32 74 C30 68 29 62 30 56 C31 50 34 45 38 41"/>
+            <path d="M35 72 C32 68 31 63 32 58 C33 54 35 50 38 47" />
+            <path d="M29 65 C27 62 27 58 28 55" />
+            <path d="M28 58 C30 56 33 56 35 58" />
+            <path d="M30 52 C32 50 35 50 37 52" />
+            <path d="M34 46 C36 44 39 44 41 46" />
+          </g>
+
+          <!-- Open book -->
+          <g transform="translate(60,60)">
+            <!-- book glow -->
+            <ellipse cx="0" cy="4" rx="18" ry="10" fill="rgba(230,184,92,0.08)"/>
+            <!-- left page -->
+            <path d="M-2 10 L-2 -8 C-8 -10 -16 -10 -24 -7 L-24 11 C-16 8 -8 8 -2 10 Z" fill="#f6f1e6" stroke="#d9c9a8" stroke-width="0.8"/>
+            <!-- right page -->
+            <path d="M2 10 L2 -8 C8 -10 16 -10 24 -7 L24 11 C16 8 8 8 2 10 Z" fill="#fbf8f1" stroke="#d9c9a8" stroke-width="0.8"/>
+            <!-- spine -->
+            <line x1="0" y1="-9" x2="0" y2="11" stroke="#c9b78f" stroke-width="1"/>
+            <!-- page lines left -->
+            <line x1="-19" y1="-2" x2="-6" y2="-3" stroke="#cfc5ad" stroke-width="0.7"/>
+            <line x1="-19" y1="2" x2="-6" y2="1" stroke="#cfc5ad" stroke-width="0.7"/>
+            <line x1="-19" y1="6" x2="-6" y2="5" stroke="#cfc5ad" stroke-width="0.7"/>
+            <!-- page lines right -->
+            <line x1="6" y1="-3" x2="19" y2="-2" stroke="#cfc5ad" stroke-width="0.7"/>
+            <line x1="6" y1="1" x2="19" y2="2" stroke="#cfc5ad" stroke-width="0.7"/>
+            <line x1="6" y1="5" x2="19" y2="6" stroke="#cfc5ad" stroke-width="0.7"/>
+            <!-- star above book -->
+            <path d="M0 -28 L2.2 -22.5 L8 -22 L3.2 -18.2 L5 -12.5 L0 -16 L-5 -12.5 L-3.2 -18.2 L-8 -22 L-2.2 -22.5 Z" fill="#e6c46a" stroke="#f5e3a2" stroke-width="0.5"/>
+            <!-- small sparkles -->
+            <circle cx="-14" cy="-24" r="1" fill="#e6c46a"/>
+            <circle cx="15" cy="-20" r="0.8" fill="#e6c46a"/>
+          </g>
+
+          <!-- Curved text top: YEUMBEUL 2 -->
+          <path id="arcTop" d="M 22,62 A 40,40 0 0,1 98,62" fill="none"/>
+          <text font-family="DM Sans, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#f0d98a" letter-spacing="3.2">
+            <textPath href="#arcTop" startOffset="50%" text-anchor="middle">YEUMBEUL 2</textPath>
+          </text>
+
+          <!-- Bottom text: JUNIOR HIGH SCHOOL -->
+          <path id="arcBottom" d="M 18,70 A 44,44 0 0,0 102,70" fill="none"/>
+          <text font-family="DM Sans, Arial, sans-serif" font-size="6.4" font-weight="600" fill="#e6cf8a" letter-spacing="2.1">
+            <textPath href="#arcBottom" startOffset="50%" text-anchor="middle">JUNIOR HIGH SCHOOL</textPath>
+          </text>
+
+          <!-- Motto ribbon -->
+          <g transform="translate(60,92)">
+            <path d="M-30 0 L-24 -8 L24 -8 L30 0 L24 8 L-24 8 Z" fill="url(#goldGrad)" stroke="#f2dea8" stroke-width="0.6"/>
+            <text x="0" y="2.5" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="6.5" font-weight="800" fill="#0b2c6d" letter-spacing="1.2">TOGETHER FOREVER</text>
+          </g>
+        </svg>
+      </div>
+      <div class="brand">
+        <p class="brand-kicker">Yeumbeul 2 Junior High School</p>
+        <h1>Trésorerie du Club d'Anglais</h1>
+        <p>Suivi des cotisations <span class="dot">•</span> <span class="school-line">Mercredis &amp; Samedis</span></p>
+      </div>
+      <div class="creator-badge" aria-label="Créé par The Incontestable">
+        <span class="creator-mark" aria-hidden="true">✦</span>
+        <span>By <strong>The Incontestable</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+
+      <!-- Bilan -->
+      <p class="section-label">Bilan en temps réel</p>
+      <section class="stats" aria-label="Bilan des cotisations">
+        <article class="stat-card featured">
+          <div class="stat-top">
+            <span class="stat-label">Total cumulé</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </span>
+          </div>
+          <div class="stat-value"><span id="stat-total">0</span><span class="unit">FCFA</span></div>
+          <div class="stat-note" id="stat-total-note">Aucune cotisation enregistrée</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Séances enregistrées</span>
+            <span class="stat-icon navy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-5"/></svg>
+            </span>
+          </div>
+          <div class="stat-value"><span id="stat-count">0</span></div>
+          <div class="stat-note" id="stat-count-note">Total des entrées</div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Moyenne par séance</span>
+            <span class="stat-icon gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </span>
+          </div>
+          <div class="stat-value"><span id="stat-average">0</span><span class="unit">FCFA</span></div>
+          <div class="stat-note" id="stat-average-note">Sur l'ensemble des séances</div>
+        </article>
+
+        <article class="stat-card accent-mercredi">
+          <div class="stat-top">
+            <span class="stat-label">Sous-total Mercredis</span>
+            <span class="stat-icon navy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </span>
+          </div>
+          <div class="stat-value"><span id="stat-mercredi">0</span><span class="unit">FCFA</span></div>
+          <div class="stat-note" id="stat-mercredi-note">0 séance</div>
+        </article>
+
+        <article class="stat-card accent-samedi">
+          <div class="stat-top">
+            <span class="stat-label">Sous-total Samedis</span>
+            <span class="stat-icon gold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+            </span>
+          </div>
+          <div class="stat-value"><span id="stat-samedi">0</span><span class="unit">FCFA</span></div>
+          <div class="stat-note" id="stat-samedi-note">0 séance</div>
+        </article>
+      </section>
+
+      <!-- Content -->
+      <div class="content-grid">
+
+        <!-- Form -->
+        <section class="panel panel-form" aria-labelledby="form-title">
+          <div class="panel-header">
+            <h2 id="form-title">
+              <span class="h-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              </span>
+              Nouvelle cotisation
+            </h2>
+            <p>Enregistrez la cotisation d'une séance en quelques secondes.</p>
+          </div>
+          <div class="panel-body">
+            <div id="edit-banner" class="edit-banner" aria-live="polite">
+              <div>
+                <strong>Mode modification</strong>
+                <span id="edit-banner-text">Vous modifiez une cotisation existante.</span>
+              </div>
+              <button type="button" class="btn-sm" id="btn-cancel-edit">Annuler</button>
+            </div>
+
+            <form id="entry-form" novalidate>
+              <div class="form-group">
+                <label id="day-label">Jour de séance</label>
+                <div class="day-toggle" role="radiogroup" aria-labelledby="day-label">
+                  <div class="day-option">
+                    <input type="radio" name="day" id="day-mercredi" value="Mercredi" checked>
+                    <label for="day-mercredi" class="day-mercredi"><span class="day-dot" aria-hidden="true"></span>Mercredi</label>
+                  </div>
+                  <div class="day-option">
+                    <input type="radio" name="day" id="day-samedi" value="Samedi">
+                    <label for="day-samedi" class="day-samedi"><span class="day-dot" aria-hidden="true"></span>Samedi</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="date">Date</label>
+                  <input type="date" id="date" name="date" required>
+                  <div class="field-hint" id="date-hint">La date doit correspondre au jour choisi (pas de date future).</div>
+                </div>
+                <div class="form-group">
+                  <label for="amount">Somme cotisée</label>
+                  <div class="input-wrap">
+                    <span class="prefix" aria-hidden="true">FCFA</span>
+                    <input type="number" id="amount" name="amount" class="has-prefix" min="1" step="1" inputmode="numeric" placeholder="Ex : 2000" required>
+                  </div>
+                  <div class="field-hint" id="amount-hint">Montant entier strictement positif.</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="note">Note <span class="optional">(facultatif)</span></label>
+                <input type="text" id="note" name="note" maxlength="80" placeholder="Ex : séance débat, atelier, révision...">
+                <div class="field-hint" id="note-hint">Ajoutez un détail utile si besoin.</div>
+              </div>
+
+              <div id="form-feedback" class="feedback-box" aria-live="polite"></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary" id="btn-submit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  <span id="btn-submit-label">Enregistrer la cotisation</span>
+                </button>
+                <button type="button" class="btn-secondary" id="btn-reset-form" title="Effacer le formulaire">Effacer</button>
+              </div>
+
+              <p class="form-footnote">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>Règles appliquées : une seule cotisation par date, date cohérente avec le jour (mercredi/samedi), pas de date future, montant entier &gt; 0. Les périodes clôturées sont verrouillées.</span>
+              </p>
+            </form>
+          </div>
+        </section>
+
+        <!-- History -->
+        <section class="panel panel-history" aria-labelledby="history-title">
+          <div class="history-header">
+            <div>
+              <h2 id="history-title">
+                <span class="h-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+                </span>
+                Historique des cotisations
+              </h2>
+              <p>Consultez, filtrez et gérez les entrées enregistrées.</p>
+            </div>
+            <div class="history-tools">
+              <div class="filters" aria-label="Filtrer l'historique">
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tout</button>
+                <button type="button" class="filter-btn" data-filter="Mercredi" aria-pressed="false">Mercredis</button>
+                <button type="button" class="filter-btn" data-filter="Samedi" aria-pressed="false">Samedis</button>
+              </div>
+              <button type="button" class="btn-ghost" id="btn-export-csv" title="Exporter les données en CSV">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h2"/><path d="M8 17h2"/><path d="M14 13h2"/><path d="M14 17h2"/></svg>
+                CSV
+              </button>
+              <button type="button" class="btn-ghost" id="btn-export" title="Exporter les données en JSON">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                JSON
+              </button>
+            </div>
+          </div>
+          <div class="history-meta">
+            <span id="history-count"><strong>0</strong> entrée</span>
+            <span id="history-total">Total affiché : <strong>0 FCFA</strong></span>
+          </div>
+          <div class="table-wrap" id="history-wrap">
+            <table id="history-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Jour</th>
+                  <th>Somme</th>
+                  <th>Note</th>
+                  <th class="col-actions">Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-body">
+                <!-- Rendu par JavaScript -->
+              </tbody>
+            </table>
+            <div id="empty-state" class="empty-state" hidden>
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+              </div>
+              <h3 id="empty-title">Aucune cotisation pour le moment</h3>
+              <p id="empty-text">Ajoutez la première entrée avec le formulaire pour commencer le suivi.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Règles & clôture -->
+      <section class="panel panel-settings" aria-labelledby="settings-title" style="margin-top:24px;">
+        <div class="panel-header">
+          <h2 id="settings-title">
+            <span class="h-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            Règles &amp; clôture de période
+          </h2>
+          <p>Verrouillez une période pour empêcher les ajouts, modifications ou suppressions accidentelles. Le seuil d'alerte montant est configurable.</p>
+        </div>
+        <div class="panel-body">
+          <div class="settings-grid">
+            <div class="settings-block">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                Seuil d'alerte montant
+              </h3>
+              <p>Une confirmation explicite sera demandée si le montant dépasse ce seuil (anti-erreur de saisie). Valeur configurable.</p>
+              <div class="inline-form">
+                <div class="form-group">
+                  <label for="setting-threshold">Seuil (FCFA)</label>
+                  <div class="input-wrap">
+                    <span class="prefix" aria-hidden="true">FCFA</span>
+                    <input type="number" id="setting-threshold" class="has-prefix" min="1" step="1" inputmode="numeric">
+                  </div>
+                </div>
+                <button type="button" class="btn-ghost" id="btn-save-threshold">Enregistrer</button>
+              </div>
+              <div class="field-hint" id="threshold-feedback" aria-live="polite"></div>
+            </div>
+
+            <div class="settings-block">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Clôture / verrouillage de période
+              </h3>
+              <p>Les dates incluses dans une période verrouillée ne peuvent plus être ajoutées, modifiées ni supprimées sans déverrouillage explicite.</p>
+              <div class="inline-form">
+                <div class="form-group">
+                  <label for="lock-from">Du</label>
+                  <input type="date" id="lock-from">
+                </div>
+                <div class="form-group">
+                  <label for="lock-to">Au</label>
+                  <input type="date" id="lock-to">
+                </div>
+                <button type="button" class="btn-ghost warn" id="btn-add-lock">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Verrouiller
+                </button>
+              </div>
+              <div id="lock-feedback" class="field-hint" aria-live="polite"></div>
+              <ul class="lock-list" id="lock-list" aria-label="Périodes verrouillées"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-mark" aria-hidden="true">✦</span>
+      <span>Créé par <strong>The Incontestable</strong> • Yeumbeul 2 English Club</span>
+      <span class="footer-sep" aria-hidden="true">•</span>
+      <span id="footer-storage">Sauvegarde automatique active</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    /**
+     * Trésorerie Club d'Anglais — Yeumbeul 2 JHS
+     * -------------------------------------------------
+     * Stockage local (localStorage) avec une structure versionnée,
+     * prête pour une évolution vers export CSV/JSON ou backend.
+     *
+     * Schéma de données (v1):
+     * {
+     *   version: 1,
+     *   currency: "XOF",
+     *   club: { name: "Yeumbeul 2 English Club", school: "Yeumbeul 2 Junior High School" },
+     *   entries: [
+     *     { id: string, day: "Mercredi"|"Samedi", date: "YYYY-MM-DD", amount: number, note: string, createdAt: ISOString }
+     *   ]
+     * }
+     */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'y2_ec_treasury_v1';
+      const CURRENCY = 'XOF'; // Franc CFA (XOF)
+      const DAY_NAMES = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+      const DAY_INDEX = { 'Dimanche': 0, 'Lundi': 1, 'Mardi': 2, 'Mercredi': 3, 'Jeudi': 4, 'Vendredi': 5, 'Samedi': 6 };
+
+      /**
+       * MODULE RÈGLES MÉTIER (Rules)
+       * ----------------------------
+       * Validation pure (sans DOM) pour faciliter les tests et la réutilisation.
+       * - Unicité par date (YYYY-MM-DD)
+       * - Cohérence jour <-> date
+       * - Montant entier strictement positif + seuil configurable
+       * - Interdiction des dates futures
+       * - Verrouillage de période (clôture)
+       */
+      const Rules = {
+        normalizeDay: function (value) { return value === 'Samedi' ? 'Samedi' : 'Mercredi'; },
+        isValidISODate: function (iso) { return typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso) && !Number.isNaN(new Date(iso + 'T00:00:00').getTime()); },
+        dayFromDate: function (iso) {
+          if (!this.isValidISODate(iso)) return null;
+          return DAY_NAMES[new Date(iso + 'T00:00:00').getDay()];
+        },
+        isAllowedDay: function (day) { return day === 'Mercredi' || day === 'Samedi'; },
+        parseAmount: function (value) {
+          if (value === '' || value === null || value === undefined) return { value: NaN, valid: false, reason: 'empty' };
+          if (typeof value === 'number') {
+            if (!Number.isFinite(value)) return { value: NaN, valid: false, reason: 'invalid' };
+            if (!Number.isInteger(value)) return { value: value, valid: false, reason: 'not_integer' };
+            if (value <= 0) return { value: value, valid: false, reason: 'not_positive' };
+            return { value: value, valid: true, reason: null };
+          }
+          const s = String(value).trim();
+          if (!/^-?\d+$/.test(s)) {
+            const n = Number(s);
+            if (!Number.isFinite(n)) return { value: NaN, valid: false, reason: 'invalid' };
+            if (!Number.isInteger(n)) return { value: n, valid: false, reason: 'not_integer' };
+            if (n <= 0) return { value: n, valid: false, reason: 'not_positive' };
+            return { value: n, valid: true, reason: null };
+          }
+          const n = Number(s);
+          if (n <= 0) return { value: n, valid: false, reason: 'not_positive' };
+          return { value: n, valid: true, reason: null };
+        },
+        isFutureDate: function (iso, today) {
+          if (!this.isValidISODate(iso) || !this.isValidISODate(today)) return false;
+          return iso > today;
+        },
+        findByDate: function (entries, iso, excludeId) {
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].date === iso && entries[i].id !== excludeId) return entries[i];
+          }
+          return null;
+        },
+        isDateLocked: function (iso, locks) {
+          if (!this.isValidISODate(iso) || !Array.isArray(locks)) return null;
+          for (let i = 0; i < locks.length; i++) {
+            const l = locks[i];
+            if (l && this.isValidISODate(l.from) && this.isValidISODate(l.to) && iso >= l.from && iso <= l.to) return l;
+          }
+          return null;
+        },
+        validateEntry: function (input, ctx) {
+          const errors = [];
+          const warnings = [];
+          const day = this.normalizeDay(input.day);
+          const date = typeof input.date === 'string' ? input.date : '';
+          const note = typeof input.note === 'string' ? input.note.trim().slice(0, 80) : '';
+          const amountParsed = this.parseAmount(input.amount);
+          const today = (ctx && ctx.today) || todayISO();
+          const entries = (ctx && ctx.entries) || [];
+          const locks = (ctx && ctx.locks) || [];
+          const excludeId = ctx && ctx.excludeId;
+          const threshold = (ctx && typeof ctx.highAmountThreshold === 'number') ? ctx.highAmountThreshold : 10000;
+
+          if (!this.isAllowedDay(day)) {
+            errors.push({ code: 'DAY_INVALID', field: 'day', message: 'Le jour sélectionné est invalide. Choisissez Mercredi ou Samedi.' });
+          }
+          if (!date) {
+            errors.push({ code: 'DATE_REQUIRED', field: 'date', message: 'La date est obligatoire.' });
+          } else if (!this.isValidISODate(date)) {
+            errors.push({ code: 'DATE_INVALID', field: 'date', message: 'La date saisie est invalide.' });
+          } else {
+            if (this.isFutureDate(date, today)) {
+              errors.push({ code: 'DATE_FUTURE', field: 'date', message: 'La date est postérieure à aujourd\'hui (' + formatDateShort(today) + '). La saisie anticipée est interdite.' });
+            }
+            const actualDay = this.dayFromDate(date);
+            if (actualDay && actualDay !== day) {
+              const art = (actualDay === 'Mercredi' || actualDay === 'Samedi') ? 'un ' : 'un ';
+              const artSel = (day === 'Mercredi') ? 'un mercredi' : 'un samedi';
+              errors.push({ code: 'DAY_DATE_MISMATCH', field: 'date', message: 'Cette date correspond à un ' + actualDay.toLowerCase() + ', pas à ' + artSel + '. Veuillez corriger le jour ou la date.' });
+            } else if (actualDay && !this.isAllowedDay(actualDay)) {
+              errors.push({ code: 'DAY_NOT_ALLOWED', field: 'date', message: 'La date choisie tombe un ' + actualDay.toLowerCase() + '. Seules les séances du mercredi ou du samedi sont autorisées.' });
+            }
+            const lock = this.isDateLocked(date, locks);
+            if (lock) {
+              errors.push({ code: 'PERIOD_LOCKED', field: 'date', message: 'La période du ' + formatDateShort(lock.from) + ' au ' + formatDateShort(lock.to) + ' est clôturée. Déverrouillez-la explicitement pour modifier cette date.', lock: lock });
+            }
+          }
+
+          if (!amountParsed.valid) {
+            const msg = amountParsed.reason === 'empty' ? 'Le montant est obligatoire.'
+              : amountParsed.reason === 'not_integer' ? 'Le montant doit être un nombre entier (sans décimale), en FCFA.'
+              : amountParsed.reason === 'not_positive' ? 'Le montant doit être strictement supérieur à 0 FCFA.'
+              : 'Le montant saisi est invalide.';
+            errors.push({ code: 'AMOUNT_INVALID', field: 'amount', message: msg });
+          } else if (amountParsed.value > threshold) {
+            warnings.push({ code: 'AMOUNT_HIGH', field: 'amount', message: 'Le montant saisi (' + formatFCFA(amountParsed.value) + ' FCFA) dépasse le seuil d\'alerte de ' + formatFCFA(threshold) + ' FCFA. Confirmez-vous que ce montant est correct ?', amount: amountParsed.value, threshold: threshold });
+          }
+
+          const duplicate = (this.isValidISODate(date)) ? this.findByDate(entries, date, excludeId) : null;
+          if (duplicate) {
+            warnings.push({ code: 'DUPLICATE_DATE', field: 'date', message: 'Une cotisation existe déjà pour le ' + formatDateShort(date) + ' (' + duplicate.day + ', ' + formatFCFA(duplicate.amount) + ' FCFA). Voulez-vous la modifier ou la remplacer ?', duplicate: duplicate });
+          }
+
+          return {
+            ok: errors.length === 0,
+            errors: errors,
+            warnings: warnings,
+            normalized: { day: day, date: date, amount: amountParsed.valid ? amountParsed.value : NaN, note: note }
+          };
+        }
+      };
+
+      /**
+       * API SERVICE (point d'extension backend)
+       * ---------------------------------------
+       * Aujourd'hui: persistance locale. Pour brancher un backend, remplacer
+       * ces méthodes par des appels fetch() vers votre API.
+       */
+      const ApiService = {
+        load: function () { return loadStateFromStorage(); },
+        save: function (nextState) { return saveStateToStorage(nextState); }
+      };
+
+      /** @type {{version:number, currency:string, club:{name:string,school:string}, settings:{highAmountThreshold:number}, lockedPeriods:Array<{id:string,from:string,to:string,createdAt:string}>, entries:Array<{id:string,day:string,date:string,amount:number,note:string,createdAt:string,updatedAt:string}>}} */
+      let state = ApiService.load();
+      let activeFilter = 'all'; // 'all' | 'Mercredi' | 'Samedi'
+      let toastTimer = null;
+      let editingId = null;
+      let pendingConfirm = null; // {type:'duplicate'|'high_amount', payload:{...}}
+
+      // ---------- Elements ----------
+      const form = document.getElementById('entry-form');
+      const dateInput = document.getElementById('date');
+      const amountInput = document.getElementById('amount');
+      const noteInput = document.getElementById('note');
+      const noteHint = document.getElementById('note-hint');
+      const formFeedback = document.getElementById('form-feedback');
+      const historyBody = document.getElementById('history-body');
+      const emptyState = document.getElementById('empty-state');
+      const emptyTitle = document.getElementById('empty-title');
+      const emptyText = document.getElementById('empty-text');
+      const historyCount = document.getElementById('history-count');
+      const historyTotal = document.getElementById('history-total');
+      const exportBtn = document.getElementById('btn-export');
+      const exportCsvBtn = document.getElementById('btn-export-csv');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
+      const footerStorage = document.getElementById('footer-storage');
+      const btnSubmitLabel = document.getElementById('btn-submit-label');
+      const btnResetForm = document.getElementById('btn-reset-form');
+      const btnCancelEdit = document.getElementById('btn-cancel-edit');
+      const editBanner = document.getElementById('edit-banner');
+      const editBannerText = document.getElementById('edit-banner-text');
+      const dateHint = document.getElementById('date-hint');
+      const amountHint = document.getElementById('amount-hint');
+      const settingThreshold = document.getElementById('setting-threshold');
+      const btnSaveThreshold = document.getElementById('btn-save-threshold');
+      const thresholdFeedback = document.getElementById('threshold-feedback');
+      const lockFrom = document.getElementById('lock-from');
+      const lockTo = document.getElementById('lock-to');
+      const btnAddLock = document.getElementById('btn-add-lock');
+      const lockFeedback = document.getElementById('lock-feedback');
+      const lockList = document.getElementById('lock-list');
+
+      // Stats
+      const statTotal = document.getElementById('stat-total');
+      const statTotalNote = document.getElementById('stat-total-note');
+      const statCount = document.getElementById('stat-count');
+      const statCountNote = document.getElementById('stat-count-note');
+      const statAverage = document.getElementById('stat-average');
+      const statAverageNote = document.getElementById('stat-average-note');
+      const statMercredi = document.getElementById('stat-mercredi');
+      const statMercrediNote = document.getElementById('stat-mercredi-note');
+      const statSamedi = document.getElementById('stat-samedi');
+      const statSamediNote = document.getElementById('stat-samedi-note');
+
+      // ---------- Utilities ----------
+      function uid() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'e_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+
+      function nowISO() { return new Date().toISOString(); }
+
+      function formatFCFA(amount) {
+        const n = Number(amount) || 0;
+        return n.toLocaleString('fr-FR');
+      }
+
+      function formatDateLong(isoDate) {
+        if (!Rules.isValidISODate(isoDate)) return 'Date invalide';
+        const d = new Date(isoDate + 'T00:00:00');
+        return d.toLocaleDateString('fr-FR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+      }
+
+      function formatDateShort(isoDate) {
+        if (!Rules.isValidISODate(isoDate)) return '—';
+        const d = new Date(isoDate + 'T00:00:00');
+        return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      }
+
+      function formatDateTime(iso) {
+        if (!iso || Number.isNaN(new Date(iso).getTime())) return '—';
+        return new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function pluralize(count, singular, plural) { return count > 1 ? plural : singular; }
+
+      function showToast(message, type) {
+        const el = document.getElementById('toast');
+        el.textContent = message;
+        el.className = 'toast show' + (type === 'error' ? ' error' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2800);
+      }
+
+      function isStorageAvailable() {
+        try { const k = '__y2_test__'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return true; } catch (e) { return false; }
+      }
+      const storageOK = isStorageAvailable();
+
+      // ---------- State / Persistence ----------
+      function defaultState() {
+        return {
+          version: 2,
+          currency: CURRENCY,
+          club: { name: 'Yeumbeul 2 English Club', school: 'Yeumbeul 2 Junior High School' },
+          settings: { highAmountThreshold: 10000 },
+          lockedPeriods: [],
+          entries: []
+        };
+      }
+
+      function sanitizeEntry(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const date = Rules.isValidISODate(raw.date) ? raw.date : null;
+        const parsed = Rules.parseAmount(raw.amount);
+        if (!date || !parsed.valid) return null;
+        const day = Rules.dayFromDate(date);
+        // Keep only coherent club-session days (Wed/Sat); if stored day mismatches date, trust the date.
+        const safeDay = (day === 'Mercredi' || day === 'Samedi') ? day : (raw.day === 'Samedi' ? 'Samedi' : 'Mercredi');
+        const note = typeof raw.note === 'string' ? raw.note.trim().slice(0, 80) : '';
+        const id = typeof raw.id === 'string' && raw.id ? raw.id : uid();
+        const createdAt = typeof raw.createdAt === 'string' ? raw.createdAt : nowISO();
+        const updatedAt = typeof raw.updatedAt === 'string' ? raw.updatedAt : createdAt;
+        return { id: id, day: safeDay, date: date, amount: parsed.value, note: note, createdAt: createdAt, updatedAt: updatedAt };
+      }
+
+      function sanitizeLock(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        let from = Rules.isValidISODate(raw.from) ? raw.from : null;
+        let to = Rules.isValidISODate(raw.to) ? raw.to : null;
+        if (!from || !to) return null;
+        if (from > to) { const tmp = from; from = to; to = tmp; }
+        return { id: typeof raw.id === 'string' && raw.id ? raw.id : uid(), from: from, to: to, createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : nowISO() };
+      }
+
+      function normalizeState(parsed) {
+        const base = defaultState();
+        if (!parsed || typeof parsed !== 'object') return base;
+        const entries = Array.isArray(parsed.entries) ? parsed.entries.map(sanitizeEntry).filter(Boolean) : [];
+        const lockedPeriods = Array.isArray(parsed.lockedPeriods) ? parsed.lockedPeriods.map(sanitizeLock).filter(Boolean) : [];
+        const threshold = parsed.settings && Number.isFinite(Number(parsed.settings.highAmountThreshold)) && Number(parsed.settings.highAmountThreshold) > 0
+          ? Math.round(Number(parsed.settings.highAmountThreshold)) : base.settings.highAmountThreshold;
+        return {
+          version: 2,
+          currency: typeof parsed.currency === 'string' ? parsed.currency : CURRENCY,
+          club: (parsed.club && typeof parsed.club === 'object') ? {
+            name: typeof parsed.club.name === 'string' ? parsed.club.name : base.club.name,
+            school: typeof parsed.club.school === 'string' ? parsed.club.school : base.club.school
+          } : base.club,
+          settings: { highAmountThreshold: threshold },
+          lockedPeriods: lockedPeriods,
+          entries: entries
+        };
+      }
+
+      function loadStateFromStorage() {
+        const base = defaultState();
+        if (!isStorageAvailable()) return base;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          return normalizeState(JSON.parse(raw));
+        } catch (e) {
+          return base;
+        }
+      }
+
+      function saveStateToStorage(nextState) {
+        if (!storageOK) {
+          footerStorage.textContent = 'Sauvegarde indisponible sur ce navigateur';
+          return false;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+          footerStorage.textContent = 'Sauvegarde automatique active';
+          return true;
+        } catch (e) {
+          footerStorage.textContent = 'Sauvegarde indisponible (espace insuffisant)';
+          showToast('Impossible de sauvegarder les données sur cet appareil.', 'error');
+          return false;
+        }
+      }
+
+      function persist() { return ApiService.save(state); }
+
+      // ---------- Computations ----------
+      function getTotals(entries) {
+        let total = 0, mercredi = 0, samedi = 0, countMercredi = 0, countSamedi = 0;
+        for (let i = 0; i < entries.length; i++) {
+          const e = entries[i];
+          const amt = Number(e.amount) || 0;
+          total += amt;
+          if (e.day === 'Samedi') { samedi += amt; countSamedi++; } else { mercredi += amt; countMercredi++; }
+        }
+        const count = entries.length;
+        return { total: total, count: count, average: count > 0 ? Math.round(total / count) : 0, mercredi: mercredi, samedi: samedi, countMercredi: countMercredi, countSamedi: countSamedi };
+      }
+
+      function sortedEntries() {
+        return state.entries.slice().sort(function (a, b) {
+          if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+          const ca = a.createdAt || ''; const cb = b.createdAt || '';
+          if (ca === cb) return 0;
+          return ca < cb ? 1 : -1;
+        });
+      }
+
+
+      function getFilteredEntries() {
+        const sorted = sortedEntries();
+        if (activeFilter === 'all') return sorted;
+        return sorted.filter(function (e) { return e.day === activeFilter; });
+      }
+
+      // ---------- Rendering ----------
+      function renderStats() {
+        const t = getTotals(state.entries);
+        statTotal.textContent = formatFCFA(t.total);
+        statCount.textContent = String(t.count);
+        statAverage.textContent = formatFCFA(t.average);
+        statMercredi.textContent = formatFCFA(t.mercredi);
+        statSamedi.textContent = formatFCFA(t.samedi);
+        statTotalNote.textContent = t.count === 0 ? 'Aucune cotisation enregistrée' : 'Sur ' + t.count + ' ' + pluralize(t.count, 'séance enregistrée', 'séances enregistrées');
+        statCountNote.textContent = t.count === 0 ? 'Total des entrées' : (t.countMercredi + ' mercredi' + (t.countMercredi > 1 ? 's' : '') + ' · ' + t.countSamedi + ' samedi' + (t.countSamedi > 1 ? 's' : ''));
+        statAverageNote.textContent = t.count === 0 ? 'Sur l\'ensemble des séances' : 'Moyenne calculée sur ' + t.count + ' ' + pluralize(t.count, 'séance', 'séances');
+        statMercrediNote.textContent = t.countMercredi + ' ' + pluralize(t.countMercredi, 'séance', 'séances');
+        statSamediNote.textContent = t.countSamedi + ' ' + pluralize(t.countSamedi, 'séance', 'séances');
+      }
+
+      function renderLocks() {
+        lockList.innerHTML = '';
+        if (!state.lockedPeriods.length) {
+          const li = document.createElement('li');
+          li.className = 'lock-empty';
+          li.textContent = 'Aucune période verrouillée.';
+          lockList.appendChild(li);
+          return;
+        }
+        state.lockedPeriods.slice().sort(function (a,b) { return a.from < b.from ? 1 : -1; }).forEach(function (lock) {
+          const li = document.createElement('li');
+          li.className = 'lock-item';
+          li.innerHTML = '<div><div><strong>' + formatDateShort(lock.from) + '</strong> → <strong>' + formatDateShort(lock.to) + '</strong></div>' +
+            '<div class="lock-meta">Clôturée le ' + escapeHTML(formatDateTime(lock.createdAt)) + '</div></div>' +
+            '<button type="button" class="btn-ghost danger" data-action="unlock" data-lock-id="' + escapeHTML(lock.id) + '">Déverrouiller</button>';
+          lockList.appendChild(li);
+        });
+      }
+
+      function renderHistory() {
+        const entries = getFilteredEntries();
+        const allCount = state.entries.length;
+        historyBody.innerHTML = '';
+        const visibleCount = entries.length;
+        const visibleTotal = entries.reduce(function (sum, e) { return sum + (Number(e.amount) || 0); }, 0);
+        historyCount.innerHTML = '<strong>' + visibleCount + '</strong> ' + pluralize(visibleCount, 'entrée', 'entrées') + (activeFilter === 'all' ? '' : ' sur ' + allCount);
+        historyTotal.innerHTML = 'Total affiché : <strong>' + formatFCFA(visibleTotal) + ' FCFA</strong>';
+
+        if (entries.length === 0) {
+          emptyState.hidden = false;
+          document.getElementById('history-table').style.display = 'none';
+          if (allCount === 0) {
+            emptyTitle.textContent = 'Aucune cotisation pour le moment';
+            emptyText.textContent = 'Ajoutez la première entrée avec le formulaire pour commencer le suivi.';
+          } else {
+            emptyTitle.textContent = 'Aucune entrée pour ce filtre';
+            emptyText.textContent = 'Aucune cotisation enregistrée pour les ' + (activeFilter === 'Samedi' ? 'samedis' : 'mercredis') + ' pour l\'instant.';
+          }
+          return;
+        }
+
+        emptyState.hidden = true;
+        document.getElementById('history-table').style.display = '';
+        const frag = document.createDocumentFragment();
+        entries.forEach(function (e) {
+          const tr = document.createElement('tr');
+          tr.dataset.id = e.id;
+          const lock = Rules.isDateLocked(e.date, state.lockedPeriods);
+          if (lock) tr.classList.add('row-locked');
+          const badgeClass = e.day === 'Samedi' ? 'badge-samedi' : 'badge-mercredi';
+          const safeNote = e.note ? escapeHTML(e.note) : '';
+          const meta = 'Créé le ' + escapeHTML(formatDateTime(e.createdAt)) + (e.updatedAt && e.updatedAt !== e.createdAt ? ' · Modifié le ' + escapeHTML(formatDateTime(e.updatedAt)) : '') + (lock ? ' · 🔒 Période clôturée' : '');
+          const noteCell = (e.note ? '<span class="col-note" title="' + safeNote + '">' + safeNote + '</span>' : '<span class="col-note empty">—</span>') + '<span class="meta-line">' + meta + '</span>';
+          tr.innerHTML =
+            '<td class="col-date"><span class="date-main">' + formatDateShort(e.date) + '</span><span class="date-sub">' + escapeHTML(formatDateLong(e.date)) + '</span></td>' +
+            '<td><span class="badge ' + badgeClass + '"><span class="badge-dot" aria-hidden="true"></span>' + escapeHTML(e.day) + '</span></td>' +
+            '<td class="col-amount">' + formatFCFA(e.amount) + ' <span style="font-weight:500;color:#6b778c;font-size:12px">FCFA</span></td>' +
+            '<td>' + noteCell + '</td>' +
+            '<td class="col-actions"><div class="icon-btns">' +
+              '<button type="button" class="btn-icon" data-action="edit" data-id="' + escapeHTML(e.id) + '" aria-label="Modifier la cotisation du ' + escapeHTML(formatDateShort(e.date)) + '" title="Modifier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>' +
+              '<button type="button" class="btn-icon danger" data-action="delete" data-id="' + escapeHTML(e.id) + '" aria-label="Supprimer la cotisation du ' + escapeHTML(formatDateShort(e.date)) + '" title="Supprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>' +
+            '</div></td>';
+          frag.appendChild(tr);
+        });
+        historyBody.appendChild(frag);
+      }
+
+      function render() { renderStats(); renderHistory(); renderLocks(); }
+
+      // ---------- UI helpers ----------
+      function setFeedback(message, type, actions) {
+        formFeedback.className = 'feedback-box show ' + (type || 'info');
+        formFeedback.innerHTML = '';
+        const p = document.createElement('div');
+        p.textContent = message;
+        formFeedback.appendChild(p);
+        if (actions && actions.length) {
+          const wrap = document.createElement('div');
+          wrap.className = 'feedback-actions';
+          actions.forEach(function (a) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn-sm ' + (a.primary ? 'primary' : '');
+            b.textContent = a.label;
+            b.addEventListener('click', a.onClick);
+            wrap.appendChild(b);
+          });
+          formFeedback.appendChild(wrap);
+        }
+      }
+      function clearFeedback() { formFeedback.className = 'feedback-box'; formFeedback.innerHTML = ''; pendingConfirm = null; }
+      function markFieldError(input, hasError) { if (!input) return; input.classList.toggle('input-error', !!hasError); }
+      function clearFieldErrors() { [dateInput, amountInput].forEach(function (i) { markFieldError(i, false); }); }
+
+      function getSelectedDay() {
+        const checked = form.querySelector('input[name="day"]:checked');
+        return checked ? Rules.normalizeDay(checked.value) : 'Mercredi';
+      }
+      function setSelectedDay(day) {
+        const value = Rules.normalizeDay(day);
+        const radio = form.querySelector('input[name="day"][value="' + value + '"]');
+        if (radio) radio.checked = true;
+      }
+
+      function resetForm(keepDate) {
+        editingId = null;
+        pendingConfirm = null;
+        form.reset();
+        setSelectedDay(new Date().getDay() === 6 ? 'Samedi' : 'Mercredi');
+        dateInput.value = keepDate && dateInput.value ? dateInput.value : todayISO();
+        noteHint.textContent = 'Ajoutez un détail utile si besoin.';
+        amountHint.textContent = 'Montant entier strictement positif.';
+        dateHint.textContent = 'La date doit correspondre au jour choisi (pas de date future).';
+        btnSubmitLabel.textContent = 'Enregistrer la cotisation';
+        editBanner.classList.remove('show');
+        clearFieldErrors();
+        clearFeedback();
+      }
+
+      function startEdit(id) {
+        const entry = state.entries.find(function (e) { return e.id === id; });
+        if (!entry) return;
+        const lock = Rules.isDateLocked(entry.date, state.lockedPeriods);
+        if (lock) {
+          showToast('Cette entrée est dans une période clôturée. Déverrouillez la période pour la modifier.', 'error');
+          return;
+        }
+        editingId = id;
+        pendingConfirm = null;
+        setSelectedDay(entry.day);
+        dateInput.value = entry.date;
+        amountInput.value = String(entry.amount);
+        noteInput.value = entry.note || '';
+        btnSubmitLabel.textContent = 'Enregistrer les modifications';
+        editBannerText.textContent = 'Vous modifiez la cotisation du ' + formatDateShort(entry.date) + ' (' + entry.day + ', ' + formatFCFA(entry.amount) + ' FCFA).';
+        editBanner.classList.add('show');
+        clearFieldErrors();
+        clearFeedback();
+        window.scrollTo({ top: form.closest('.panel').offsetTop - 20, behavior: 'smooth' });
+        amountInput.focus();
+      }
+
+      function cancelEdit() {
+        resetForm(false);
+        showToast('Modification annulée.');
+      }
+
+      // ---------- Actions ----------
+      function upsertEntry(payload, opts) {
+        const options = opts || {};
+        const isEdit = !!options.editId;
+        const ctx = { today: todayISO(), entries: state.entries, locks: state.lockedPeriods, excludeId: options.editId || null, highAmountThreshold: state.settings.highAmountThreshold };
+        const result = Rules.validateEntry(payload, ctx);
+
+        clearFieldErrors();
+        if (!result.ok) {
+          result.errors.forEach(function (err) { if (err.field === 'date') markFieldError(dateInput, true); if (err.field === 'amount') markFieldError(amountInput, true); });
+          setFeedback(result.errors.map(function (e) { return e.message; }).join(' '), 'error');
+          return { ok: false, errors: result.errors };
+        }
+
+        // Rule 6 (server-side equivalent check): also block target date lock explicitly (covered by validator, but keep explicit)
+        const targetLock = Rules.isDateLocked(result.normalized.date, state.lockedPeriods);
+        if (targetLock) {
+          markFieldError(dateInput, true);
+          setFeedback('La période du ' + formatDateShort(targetLock.from) + ' au ' + formatDateShort(targetLock.to) + ' est clôturée. Déverrouillez-la explicitement pour continuer.', 'error');
+          return { ok: false, errors: [{ code: 'PERIOD_LOCKED' }] };
+        }
+
+        // Rule 1: duplicate date -> block silent add and propose edit/replace
+        const duplicate = Rules.findByDate(state.entries, result.normalized.date, options.editId || null);
+        if (duplicate && !options.confirmReplace) {
+          pendingConfirm = { type: 'duplicate', payload: result.normalized, editId: options.editId || null, duplicate: duplicate };
+          markFieldError(dateInput, true);
+          setFeedback('Une cotisation existe déjà pour le ' + formatDateShort(duplicate.date) + ' (' + duplicate.day + ', ' + formatFCFA(duplicate.amount) + ' FCFA). Aucune saisie silencieuse : choisissez une action.', 'warn', [
+            { label: 'Modifier l\'entrée existante', primary: true, onClick: function () { clearFeedback(); startEdit(duplicate.id); } },
+            { label: 'Remplacer l\'entrée existante', primary: false, onClick: function () { pendingConfirm = { type: 'duplicate', payload: result.normalized, editId: options.editId || null, duplicate: duplicate, confirmed: true }; submitCurrent(true); } },
+            { label: 'Annuler', primary: false, onClick: function () { clearFeedback(); } }
+          ]);
+          return { ok: false, requiresConfirmation: 'duplicate' };
+        }
+
+        // Rule 3: high amount confirmation
+        if (result.warnings.some(function (w) { return w.code === 'AMOUNT_HIGH'; }) && !options.confirmHighAmount) {
+          pendingConfirm = { type: 'high_amount', payload: result.normalized, editId: options.editId || null, confirmReplace: !!options.confirmReplace };
+          markFieldError(amountInput, true);
+          setFeedback('Le montant saisi (' + formatFCFA(result.normalized.amount) + ' FCFA) dépasse le seuil d\'alerte de ' + formatFCFA(state.settings.highAmountThreshold) + ' FCFA. Confirmez-vous que ce montant est correct ?', 'warn', [
+            { label: 'Confirmer le montant', primary: true, onClick: function () { pendingConfirm = { type: 'high_amount', payload: result.normalized, editId: options.editId || null, confirmReplace: !!options.confirmReplace, confirmed: true }; submitCurrent(true); } },
+            { label: 'Corriger', primary: false, onClick: function () { clearFeedback(); amountInput.focus(); } }
+          ]);
+          return { ok: false, requiresConfirmation: 'high_amount' };
+        }
+
+        const now = nowISO();
+        if (isEdit) {
+          const idx = state.entries.findIndex(function (e) { return e.id === options.editId; });
+          if (idx === -1) { setFeedback('L\'entrée à modifier est introuvable.', 'error'); return { ok: false }; }
+          const existing = state.entries[idx];
+          const oldLock = Rules.isDateLocked(existing.date, state.lockedPeriods);
+          if (oldLock) { setFeedback('L\'entrée d\'origine est dans une période clôturée. Déverrouillez la période avant modification.', 'error'); return { ok: false }; }
+          // If replacing another entry (different id) due to date uniqueness, remove the replaced one after confirmation.
+          if (duplicate && duplicate.id !== existing.id && options.confirmReplace) {
+            const dupLock = Rules.isDateLocked(duplicate.date, state.lockedPeriods);
+            if (dupLock) { setFeedback('L\'entrée existante à remplacer est dans une période clôturée.', 'error'); return { ok: false }; }
+            state.entries = state.entries.filter(function (e) { return e.id !== duplicate.id; });
+          }
+          const idx2 = state.entries.findIndex(function (e) { return e.id === options.editId; });
+          if (idx2 === -1) { setFeedback('Conflit de mise à jour. Veuillez réessayer.', 'error'); return { ok: false }; }
+          state.entries[idx2] = { ...existing, ...result.normalized, updatedAt: now };
+          persist(); render(); resetForm(true);
+          showToast('Cotisation modifiée.');
+          return { ok: true, mode: 'edit' };
+        }
+
+        // New entry (or replace existing by confirmation)
+        if (duplicate && options.confirmReplace) {
+          const dupLock = Rules.isDateLocked(duplicate.date, state.lockedPeriods);
+          if (dupLock) { setFeedback('L\'entrée existante est dans une période clôturée. Déverrouillez la période avant remplacement.', 'error'); return { ok: false }; }
+          const idx = state.entries.findIndex(function (e) { return e.id === duplicate.id; });
+          state.entries[idx] = { ...duplicate, ...result.normalized, updatedAt: now };
+          persist(); render(); resetForm(true);
+          showToast('Cotisation remplacée.');
+          return { ok: true, mode: 'replace' };
+        }
+
+        state.entries.push({ id: uid(), ...result.normalized, createdAt: now, updatedAt: now });
+        persist(); render(); resetForm(true);
+        showToast('Cotisation enregistrée (' + formatFCFA(result.normalized.amount) + ' FCFA).');
+        return { ok: true, mode: 'create' };
+      }
+
+      function deleteEntry(id) {
+        const entry = state.entries.find(function (e) { return e.id === id; });
+        if (!entry) return false;
+        const lock = Rules.isDateLocked(entry.date, state.lockedPeriods);
+        if (lock) { showToast('Suppression impossible : la période du ' + formatDateShort(lock.from) + ' au ' + formatDateShort(lock.to) + ' est clôturée.', 'error'); return false; }
+        const label = formatDateShort(entry.date) + ' (' + entry.day + ', ' + formatFCFA(entry.amount) + ' FCFA)';
+        const ok = window.confirm('Supprimer cette cotisation ?\n\n' + label + '\n\nCette action est définitive. Préférez la modification si vous voulez corriger une erreur.');
+        if (!ok) return false;
+        state.entries = state.entries.filter(function (e) { return e.id !== id; });
+        if (editingId === id) resetForm(false);
+        persist(); render(); showToast('Cotisation supprimée.');
+        return true;
+      }
+
+      function submitCurrent(fromConfirm) {
+        clearFieldErrors();
+        const payload = { day: getSelectedDay(), date: dateInput.value, amount: amountInput.value, note: noteInput.value };
+        const opts = { editId: editingId || null, confirmReplace: false, confirmHighAmount: false };
+        if (fromConfirm && pendingConfirm && pendingConfirm.confirmed) {
+          if (pendingConfirm.type === 'duplicate') { opts.confirmReplace = true; opts.confirmHighAmount = true; /* if it was already high, we chain below */ }
+          if (pendingConfirm.type === 'high_amount') { opts.confirmHighAmount = true; opts.confirmReplace = !!pendingConfirm.confirmReplace; }
+        }
+        // If user confirmed duplicate, we may still need high amount confirm after; upsertEntry handles sequencing.
+        if (fromConfirm && pendingConfirm && pendingConfirm.type === 'duplicate' && pendingConfirm.confirmed) {
+          const amountParsed = Rules.parseAmount(payload.amount);
+          if (amountParsed.valid && amountParsed.value > state.settings.highAmountThreshold) {
+            opts.confirmHighAmount = false; // force high-amount prompt
+            opts.confirmReplace = true;
+          }
+        }
+        upsertEntry(payload, opts);
+      }
+
+      // ---------- Export ----------
+      function downloadBlob(content, mimeType, filename) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportJSON() {
+        const payload = {
+          version: state.version,
+          exportedAt: nowISO(),
+          currency: state.currency,
+          club: state.club,
+          settings: state.settings,
+          lockedPeriods: state.lockedPeriods,
+          summary: getTotals(state.entries),
+          entries: sortedEntries()
+        };
+        downloadBlob(JSON.stringify(payload, null, 2), 'application/json', 'tresorerie-club-anglais-' + todayISO() + '.json');
+        showToast('Export JSON téléchargé.');
+      }
+
+      function csvEscape(value) {
+        const s = String(value == null ? '' : value);
+        if (/[",\n;]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function exportCSV() {
+        const rows = [['date', 'jour', 'montant_fcfa', 'note', 'id', 'cree_le', 'modifie_le']];
+        sortedEntries().forEach(function (e) {
+          rows.push([e.date, e.day, e.amount, e.note || '', e.id, e.createdAt || '', e.updatedAt || '']);
+        });
+        const csv = '\uFEFF' + rows.map(function (r) { return r.map(csvEscape).join(';'); }).join('\n');
+        downloadBlob(csv, 'text/csv;charset=utf-8;', 'tresorerie-club-anglais-' + todayISO() + '.csv');
+        showToast('Export CSV téléchargé.');
+      }
+
+      // ---------- Events ----------
+      form.addEventListener('submit', function (ev) { ev.preventDefault(); submitCurrent(false); });
+
+      amountInput.addEventListener('input', function () { markFieldError(amountInput, false); clearFeedback(); });
+      dateInput.addEventListener('input', function () {
+        markFieldError(dateInput, false); clearFeedback();
+        // Auto-suggestion du jour à partir de la date (réduit les erreurs de cohérence)
+        const d = Rules.dayFromDate(dateInput.value);
+        if (d === 'Mercredi' || d === 'Samedi') setSelectedDay(d);
+      });
+      form.querySelectorAll('input[name="day"]').forEach(function (r) {
+        r.addEventListener('change', function () { clearFeedback(); });
+      });
+      noteInput.addEventListener('input', function () {
+        const remaining = 80 - noteInput.value.length;
+        noteHint.textContent = remaining < 20 ? (remaining + ' caractère' + (remaining > 1 ? 's' : '') + ' restant' + (remaining > 1 ? 's' : '') + '.') : 'Ajoutez un détail utile si besoin.';
+      });
+      btnResetForm.addEventListener('click', function () { resetForm(true); amountInput.focus(); });
+      btnCancelEdit.addEventListener('click', cancelEdit);
+
+      // Filter buttons
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const value = btn.getAttribute('data-filter') || 'all';
+          activeFilter = value;
+          filterButtons.forEach(function (b) {
+            const isActive = b.getAttribute('data-filter') === value;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+          renderHistory();
+        });
+      });
+
+      // History actions (edit/delete) - event delegation
+      historyBody.addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        const action = btn.getAttribute('data-action');
+        if (!id) return;
+        if (action === 'edit') startEdit(id);
+        if (action === 'delete') deleteEntry(id);
+      });
+
+      // Locks
+      btnAddLock.addEventListener('click', function () {
+        lockFeedback.className = 'field-hint';
+        lockFeedback.textContent = '';
+        const from = lockFrom.value;
+        const to = lockTo.value;
+        if (!Rules.isValidISODate(from) || !Rules.isValidISODate(to)) {
+          lockFeedback.className = 'field-hint error';
+          lockFeedback.textContent = 'Veuillez renseigner une date de début et une date de fin valides.';
+          return;
+        }
+        let a = from, b = to;
+        if (a > b) { const tmp = a; a = b; b = tmp; }
+        const overlap = state.lockedPeriods.some(function (l) { return !(b < l.from || a > l.to); });
+        if (overlap) {
+          lockFeedback.className = 'field-hint error';
+          lockFeedback.textContent = 'Cette période chevauche une période déjà verrouillée. Ajustez les dates ou déverrouillez d\'abord la période existante.';
+          return;
+        }
+        const ok = window.confirm('Verrouiller la période du ' + formatDateShort(a) + ' au ' + formatDateShort(b) + ' ?\n\nTout ajout, modification ou suppression sur ces dates sera bloqué jusqu\'au déverrouillage explicite.');
+        if (!ok) return;
+        state.lockedPeriods.push({ id: uid(), from: a, to: b, createdAt: nowISO() });
+        persist(); renderLocks();
+        lockFrom.value = ''; lockTo.value = '';
+        lockFeedback.className = 'field-hint';
+        lockFeedback.textContent = 'Période verrouillée avec succès.';
+        showToast('Période verrouillée.');
+      });
+
+      lockList.addEventListener('click', function (ev) {
+        const btn = ev.target.closest('[data-action="unlock"]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-lock-id');
+        const lock = state.lockedPeriods.find(function (l) { return l.id === id; });
+        if (!lock) return;
+        const ok = window.confirm('Déverrouiller la période du ' + formatDateShort(lock.from) + ' au ' + formatDateShort(lock.to) + ' ?\n\nLes entrées de cette période redeviendront modifiables.');
+        if (!ok) return;
+        state.lockedPeriods = state.lockedPeriods.filter(function (l) { return l.id !== id; });
+        persist(); renderLocks(); renderHistory();
+        showToast('Période déverrouillée.');
+      });
+
+      // Settings
+      btnSaveThreshold.addEventListener('click', function () {
+        const n = Rules.parseAmount(settingThreshold.value);
+        if (!n.valid) {
+          thresholdFeedback.className = 'field-hint error';
+          thresholdFeedback.textContent = 'Le seuil doit être un entier strictement positif.';
+          return;
+        }
+        state.settings.highAmountThreshold = n.value;
+        persist();
+        thresholdFeedback.className = 'field-hint';
+        thresholdFeedback.textContent = 'Seuil enregistré : ' + formatFCFA(n.value) + ' FCFA.';
+        showToast('Seuil d\'alerte mis à jour.');
+      });
+
+      // Export
+      exportBtn.addEventListener('click', function () {
+        if (state.entries.length === 0) { showToast('Aucune donnée à exporter pour le moment.', 'error'); return; }
+        exportJSON();
+      });
+      exportCsvBtn.addEventListener('click', function () {
+        if (state.entries.length === 0) { showToast('Aucune donnée à exporter pour le moment.', 'error'); return; }
+        exportCSV();
+      });
+
+      // ---------- Init ----------
+      function init() {
+        dateInput.value = todayISO();
+        dateInput.max = todayISO(); // règle 4 côté UI (complément de la validation)
+        const todayDow = new Date().getDay();
+        setSelectedDay(todayDow === 6 ? 'Samedi' : 'Mercredi');
+        settingThreshold.value = String(state.settings.highAmountThreshold || 10000);
+        if (!storageOK) footerStorage.textContent = 'Sauvegarde indisponible sur ce navigateur';
+        render();
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+      // API exposée pour tests / future intégration backend
+      window.TresorerieClub = {
+        version: 2,
+        Rules: Rules,
+        getState: function () { return JSON.parse(JSON.stringify(state)); },
+        getTotals: function () { return getTotals(state.entries); },
+        validateEntry: function (input, ctx) {
+          return Rules.validateEntry(input, ctx || { today: todayISO(), entries: state.entries, locks: state.lockedPeriods, highAmountThreshold: state.settings.highAmountThreshold });
+        },
+        upsertEntry: function (input, opts) { return upsertEntry(input, opts || {}); },
+        deleteEntry: function (id) { return deleteEntry(id); },
+        exportJSON: exportJSON,
+        exportCSV: exportCSV
+      };
+    })();
+  </script>
+</body>
+</html>
